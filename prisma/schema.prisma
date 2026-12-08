@@ -1,0 +1,187 @@
+// Local phase 1 uses SQLite. The models stick to types that Postgres supports
+// (String, Int, Boolean, DateTime, enums) and avoid SQLite-only features such
+// as scalar lists. Switching later means changing `provider` to `postgresql`
+// and creating a new migration. Do not replay this SQLite migration on Postgres.
+//
+// Tables below the phase 1 models (ResumeVersion, InterviewNote, TimelineEvent,
+// InboundMessage, PostingUrlSnapshot) are reserved for later phases. No UI yet.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum SourceSite {
+  FINDY
+  GREEN
+  FORKWELL
+  LAPRAS
+  BIZREACH
+  DODA
+  MYNAVI
+  JAPAN_DEV
+  WANTEDLY
+  LINKEDIN
+  OTHER
+}
+
+enum CompanyType {
+  IN_HOUSE
+  SES
+  CONTRACT
+  OTHER
+}
+
+enum HousingAllowance {
+  YES
+  NO
+  UNKNOWN
+}
+
+enum ApplicationStage {
+  INTEREST
+  APPLIED
+  DOC_PASSED
+  FIRST_INTERVIEW
+  FINAL_INTERVIEW
+  OFFER
+  REJECTED_OR_HOLD
+}
+
+enum SenderKind {
+  RECRUITER
+  AGENT
+  COMPANY
+}
+
+/// One tracked company + role card.
+model Posting {
+  id               String           @id @default(cuid())
+  companyName      String
+  position         String
+  postingUrl       String?
+  sourceSite       SourceSite
+  salaryMinMan     Int?
+  salaryMaxMan     Int?
+  remoteDays       Int?
+  companyType      CompanyType
+  housingAllowance HousingAllowance @default(UNKNOWN)
+  location         String?
+  techStack        String?
+  notes            String?
+  stage            ApplicationStage @default(INTEREST)
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  stageEvents    StageEvent[]
+  scouts         Scout[]
+  interviewNotes InterviewNote[]
+  urlSnapshots   PostingUrlSnapshot[]
+
+  @@index([stage])
+  @@index([updatedAt])
+}
+
+/// Append-only log of stage changes, including the initial stage.
+model StageEvent {
+  id        String            @id @default(cuid())
+  postingId String
+  posting   Posting           @relation(fields: [postingId], references: [id], onDelete: Cascade)
+  fromStage ApplicationStage?
+  toStage   ApplicationStage
+  changedAt DateTime          @default(now())
+  note      String?
+
+  @@index([postingId, changedAt])
+}
+
+model Scout {
+  id           String     @id @default(cuid())
+  sourceSite   SourceSite
+  senderName   String
+  senderKind   SenderKind
+  postingId    String?
+  posting      Posting?   @relation(fields: [postingId], references: [id], onDelete: SetNull)
+  companyLabel String?
+  receivedAt   DateTime
+  summary      String
+  replied      Boolean    @default(false)
+  repliedAt    DateTime?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  inboundMessage InboundMessage?
+
+  @@index([receivedAt])
+  @@index([replied])
+}
+
+/// Later: 履歴書 / 職務経歴書 versions. No UI in phase 1.
+model ResumeVersion {
+  id        String   @id @default(cuid())
+  name      String
+  kind      String
+  language  String
+  notes     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+/// Later: interview notes per round. No UI in phase 1.
+model InterviewNote {
+  id         String    @id @default(cuid())
+  postingId  String
+  posting    Posting   @relation(fields: [postingId], references: [id], onDelete: Cascade)
+  roundLabel String
+  happenedAt DateTime?
+  notes      String?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@index([postingId])
+}
+
+/// Later: visa, move-in, and other dated milestones. No UI in phase 1.
+model TimelineEvent {
+  id        String    @id @default(cuid())
+  category  String
+  title     String
+  occursOn  DateTime?
+  notes     String?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([occursOn])
+}
+
+/// Later: raw email or site notification before it becomes a scout. No UI in phase 1.
+model InboundMessage {
+  id          String      @id @default(cuid())
+  externalId  String?     @unique
+  source      String
+  sourceSite  SourceSite?
+  receivedAt  DateTime
+  subject     String?
+  bodySnippet String?
+  processedAt DateTime?
+  scoutId     String?     @unique
+  scout       Scout?      @relation(fields: [scoutId], references: [id], onDelete: SetNull)
+  createdAt   DateTime    @default(now())
+}
+
+/// Later: fetched copy of a posting URL for parsing. No UI in phase 1.
+model PostingUrlSnapshot {
+  id         String   @id @default(cuid())
+  postingId  String
+  posting    Posting  @relation(fields: [postingId], references: [id], onDelete: Cascade)
+  fetchedAt  DateTime @default(now())
+  rawTitle   String?
+  rawBody    String?
+  parserName String?
+
+  @@index([postingId, fetchedAt])
+}
