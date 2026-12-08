@@ -1,0 +1,92 @@
+// SQLite today, Postgres later.
+// Prisma enums are intentionally not used: on SQLite they are strings, and
+// keeping these columns as String means a provider swap does not rewrite data.
+// Avoid String[] / unsupported native types for the same reason.
+//
+// Not built in phase 1, but the rows below are the anchors for later work:
+// - Posting.url → posting-page parsing
+// - StageEvent → interview timeline and stats
+// - Scout → email-notification ingestion (match on source + sender + date)
+// - Company → shared across postings, scouts, and future resume/visa notes
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Company {
+  id               String   @id @default(cuid())
+  name             String
+  nameKey          String   @unique
+  companyType      String
+  location         String   @default("")
+  housingAllowance String   @default("UNKNOWN")
+  notes            String   @default("")
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  postings Posting[]
+  scouts   Scout[]
+
+  @@index([name])
+}
+
+model Posting {
+  id         String   @id @default(cuid())
+  companyId  String
+  company    Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  position   String
+  url        String   @default("")
+  source     String
+  salaryMin  Int?
+  salaryMax  Int?
+  remoteDays Int?
+  techStack  String   @default("")
+  notes      String   @default("")
+  stage      String   @default("INTEREST")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  stageEvents StageEvent[]
+
+  @@index([companyId])
+  @@index([stage])
+  @@index([source])
+  @@index([updatedAt])
+}
+
+model StageEvent {
+  id        String   @id @default(cuid())
+  postingId String
+  posting   Posting  @relation(fields: [postingId], references: [id], onDelete: Cascade)
+  fromStage String?
+  toStage   String
+  note      String   @default("")
+  createdAt DateTime @default(now())
+
+  @@index([postingId, createdAt])
+}
+
+model Scout {
+  id         String    @id @default(cuid())
+  source     String
+  senderName String
+  senderKind String
+  companyId  String?
+  company    Company?  @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  receivedAt DateTime
+  summary    String    @default("")
+  replied    Boolean   @default(false)
+  repliedAt  DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@index([companyId])
+  @@index([receivedAt])
+  @@index([replied])
+  @@index([source])
+}
