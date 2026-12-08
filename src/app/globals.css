@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --canvas: #f3f3f5;
+  --surface: #ffffff;
+  --raised: #f7f7f8;
+  --line: rgba(24, 24, 27, 0.1);
+  --ink: #18181b;
+  --muted: #52525b;
+  --faint: #71717a;
+  --accent: #4338ca;
+  --accent-ink: #ffffff;
+  --shadow: 0 1px 2px rgba(24, 24, 27, 0.05);
+  color-scheme: light;
+}
+
+html.dark {
+  --canvas: #09090b;
+  --surface: #101012;
+  --raised: #17171a;
+  --line: rgba(255, 255, 255, 0.08);
+  --ink: #f4f4f5;
+  --muted: #a1a1aa;
+  --faint: #71717a;
+  --accent: #a5b4fc;
+  --accent-ink: #0b0c14;
+  --shadow: none;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), "Apple SD Gothic Neo", "Noto Sans CJK KR", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(880px 420px at -10% -20%, color-mix(in oklab, var(--accent) 14%, transparent), transparent 60%),
+    var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent) 32%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.62);
+}
+
+.kanban-scroll {
+  scrollbar-color: color-mix(in oklab, var(--ink) 28%, transparent) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
