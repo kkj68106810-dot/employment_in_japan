@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Briefcase, Columns3, Inbox, LayoutDashboard, type LucideIcon } from "lucide-react";
+import { Briefcase, Columns3, Inbox, LayoutDashboard, Mail, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 
 const items: { href: string; label: string; icon: LucideIcon }[] = [
@@ -10,6 +10,7 @@ const items: { href: string; label: string; icon: LucideIcon }[] = [
   { href: "/postings", label: "공고", icon: Briefcase },
   { href: "/board", label: "보드", icon: Columns3 },
   { href: "/scouts", label: "스카우트", icon: Inbox },
+  { href: "/import", label: "수집", icon: Mail },
 ];
 
 function active(pathname: string, href: string) {
@@ -20,7 +21,7 @@ function active(pathname: string, href: string) {
 export function NavLinks({ orientation = "rail" }: { orientation?: "rail" | "bar" }) {
   const pathname = usePathname();
   return (
-    <ul className={cn(orientation === "bar" ? "grid grid-cols-4" : "flex flex-col gap-1")}>
+    <ul className={cn(orientation === "bar" ? "grid grid-cols-5" : "flex flex-col gap-1")}>
       {items.map((item) => {
         const on = active(pathname, item.href);
         const Icon = item.icon;
@@ -47,7 +48,7 @@ export function NavLinks({ orientation = "rail" }: { orientation?: "rail" | "bar
 
 export function NavFallback({ orientation = "rail" }: { orientation?: "rail" | "bar" }) {
   return (
-    <ul className={cn(orientation === "bar" ? "grid grid-cols-4" : "flex flex-col gap-1")} aria-hidden>
+    <ul className={cn(orientation === "bar" ? "grid grid-cols-5" : "flex flex-col gap-1")} aria-hidden>
       {items.map((item) => (
         <li key={item.href} className={cn("rounded-md bg-raised/70", orientation === "bar" ? "h-12" : "h-9")} />
       ))}

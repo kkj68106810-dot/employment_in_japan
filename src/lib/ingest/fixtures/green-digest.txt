@@ -1,0 +1,22 @@
+X-Koho-Fixture: synthetic
+X-Koho-Note: Parser fixture shaped like a Green recommendation. Not a real message. Names are fictional.
+From: Green <noreply@green-japan.com>
+Subject: 【Green】あなたに合いそうな求人
+Date: Tue, 02 Dec 2026 08:00:00 +0900
+
+本日のおすすめです。
+
+■ 株式会社Fixture Lantern / サーバーサイドエンジニア
+年収: 700万〜1000万円
+勤務地: 東京都渋谷区
+週4リモート
+自社サービス
+住宅手当支給
+TypeScript, React, PostgreSQL
+https://www.green-japan.com/company/fixture/job/lantern-1
+
+■ Fixture Gate合同会社 / フロントエンドエンジニア
+年収: 400万円〜480万円
+勤務地: 大阪府大阪市
+客先常駐
+https://www.green-japan.com/company/fixture/job/gate-2

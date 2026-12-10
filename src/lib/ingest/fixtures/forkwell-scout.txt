@@ -1,0 +1,13 @@
+X-Koho-Fixture: synthetic
+X-Koho-Note: Parser fixture shaped like a Forkwell scout. Not a real message. Names are fictional.
+From: Forkwell <noreply@forkwell.com>
+Subject: 【Forkwell】スカウトが届きました
+Date: Sun, 07 Dec 2026 12:00:00 +0900
+
+企業名：株式会社Fixture Brook
+ポジション：プラットフォームエンジニア
+年収：650〜850万
+勤務地：東京都目黒区
+週3日リモート
+自社開発
+https://jobs.forkwell.com/fixture-brook

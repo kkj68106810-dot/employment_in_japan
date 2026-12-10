@@ -7,14 +7,11 @@ import { prisma } from "@/lib/db";
 import { isStage } from "@/lib/constants";
 import { toDateInput } from "@/lib/format";
 import type { ActionState } from "@/lib/action-state";
+import { companyKey } from "@/lib/companies";
 import { parsePostingForm, parseScoutForm, type PostingInput } from "@/lib/validators";
 
 function refresh() {
   revalidatePath("/", "layout");
-}
-
-function companyKey(name: string): string {
-  return name.trim().replace(/\s+/g, " ").toLowerCase();
 }
 
 async function saveCompany(input: PostingInput, currentCompanyId?: string) {

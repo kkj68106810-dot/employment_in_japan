@@ -1,0 +1,7 @@
+X-Koho-Fixture: synthetic
+X-Koho-Note: A Findy-looking mail with no job fields, so the generic fallback must keep it.
+From: Findy <news@findy-code.io>
+Subject: 【Findy】メンテナンスのお知らせ
+Date: Tue, 09 Dec 2026 01:00:00 +0900
+
+本日未明のメンテナンスは完了しました。

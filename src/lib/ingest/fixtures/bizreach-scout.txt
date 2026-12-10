@@ -1,0 +1,16 @@
+X-Koho-Fixture: synthetic
+X-Koho-Note: Parser fixture shaped like a BizReach headhunter scout. Not a real message. Names are fictional.
+From: ビズリーチ <info@bizreach.jp>
+Subject: 【ビズリーチ】ヘッドハンターからスカウトが届きました
+Date: Wed, 03 Dec 2026 11:00:00 +0900
+
+ヘッドハンター Fixture Hunter 様よりスカウトが届きました。
+
+企業名: 非公開
+職種: エンジニアリングマネージャー
+年収: 900〜1400万円
+勤務地: 東京都千代田区
+週2リモート
+
+企業名はスカウトを開封すると表示されます。
+https://www.bizreach.jp/job/view/fixture-em-1

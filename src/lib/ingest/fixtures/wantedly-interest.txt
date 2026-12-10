@@ -1,0 +1,9 @@
+X-Koho-Fixture: synthetic
+X-Koho-Note: Parser fixture shaped like a Wantedly interest mail. Not a real message. Names are fictional.
+From: Wantedly <notification@wantedly.com>
+Subject: 株式会社Fixture Elmがあなたに話を聞きたいそうです
+Date: Mon, 08 Dec 2026 13:00:00 +0900
+
+募集: プロダクトエンジニア
+場所: 東京（フルリモート可）
+https://www.wantedly.com/projects/fixture-elm

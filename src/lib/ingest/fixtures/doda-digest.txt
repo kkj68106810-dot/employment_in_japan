@@ -1,0 +1,16 @@
+X-Koho-Fixture: synthetic
+X-Koho-Note: Parser fixture shaped like a doda job alert. Not a real message. Names are fictional.
+From: doda <info@doda.jp>
+Subject: 【doda】希望に近い求人
+Date: Fri, 05 Dec 2026 07:00:00 +0900
+
+■ 株式会社Fixture Cedar / データエンジニア
+年収: 550〜750万円
+勤務地: 東京都中央区（週3在宅）
+受託開発
+https://doda.jp/job/j_fixture_cedar/
+
+■ 株式会社Fixture Pine / QAエンジニア
+月給: 35万円〜45万円
+勤務地: 神奈川県横浜市
+https://doda.jp/view/j_fixture_pine/

@@ -29,9 +29,14 @@ async function PostingIndex({
         title="회사와 포지션"
         description={`${FIT_CRITERIA.salary.description} · ${FIT_CRITERIA.remote.description} · ${FIT_CRITERIA.companyType.description} · ${FIT_CRITERIA.housing.description} · ${FIT_CRITERIA.location.description}`}
         action={
-          <Link href="/postings/new" className={buttonClass("primary")}>
-            공고 추가
-          </Link>
+          <div className="flex gap-2">
+            <Link href="/import" className={buttonClass("ghost")}>
+              메일에서
+            </Link>
+            <Link href="/postings/new" className={buttonClass("primary")}>
+              공고 추가
+            </Link>
+          </div>
         }
       />
       <form action="/postings" className="mb-5 grid gap-2 rounded-xl border border-line bg-surface p-3 sm:grid-cols-2 xl:grid-cols-6">

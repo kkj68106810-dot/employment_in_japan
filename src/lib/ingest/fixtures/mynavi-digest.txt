@@ -1,0 +1,14 @@
+X-Koho-Fixture: synthetic
+X-Koho-Note: Parser fixture shaped like a マイナビ転職 alert. Not a real message. Names are fictional.
+From: マイナビ転職 <info@tenshoku.mynavi.jp>
+Subject: 【マイナビ転職】新着求人のお知らせ
+Date: Sat, 06 Dec 2026 18:00:00 +0900
+
+▼ 株式会社Fixture Maple / モバイルエンジニア
+給与: 500万円〜700万円
+勤務地: 東京都新宿区
+リモート可
+正社員
+Kotlin, Swift
+住宅手当なし
+https://tenshoku.mynavi.jp/job/fixture-maple/

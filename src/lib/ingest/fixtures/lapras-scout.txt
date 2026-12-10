@@ -1,0 +1,12 @@
+X-Koho-Fixture: synthetic
+X-Koho-Note: Parser fixture shaped like a LAPRAS scout. Not a real message. Names are fictional.
+From: LAPRAS <noreply@lapras.com>
+Subject: 【LAPRAS】株式会社Fixture Northからスカウトが届きました
+Date: Thu, 04 Dec 2026 09:30:00 +0900
+
+会社名: 株式会社Fixture North
+職種: SRE
+年収: 800万円以上
+勤務地: フルリモート
+自社開発
+https://lapras.com/messages/fixture-north-1

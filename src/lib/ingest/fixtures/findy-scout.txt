@@ -1,0 +1,31 @@
+X-Koho-Fixture: synthetic
+X-Koho-Note: Parser fixture shaped like a Findy scout. Not a real message. Names are fictional.
+From: Findy <scout@findy-code.io>
+Subject: 【Findy】株式会社Fixture Harborからスカウトが届きました
+Date: Mon, 01 Dec 2026 10:15:00 +0900
+
+Fixture Harbor 様
+
+株式会社Fixture Harborの採用担当よりスカウトが届きました。
+
+【会社名】
+株式会社Fixture Harbor
+
+【募集ポジション】
+バックエンドエンジニア
+
+【年収】
+600万円〜900万円
+
+【勤務地】
+東京都港区（週3リモート）
+
+【技術スタック】
+Go, TypeScript, AWS
+
+自社開発のプロダクトです。住宅手当あり。雇用形態は正社員です。
+
+担当: Fixture Recruiter
+
+▼ スカウトを確認する
+https://findy-code.io/matches/fixture-harbor-1

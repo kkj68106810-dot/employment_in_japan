@@ -3,11 +3,11 @@
 // keeping these columns as String means a provider swap does not rewrite data.
 // Avoid String[] / unsupported native types for the same reason.
 //
-// Not built in phase 1, but the rows below are the anchors for later work:
-// - Posting.url → posting-page parsing
+// Anchors for later work:
 // - StageEvent → interview timeline and stats
-// - Scout → email-notification ingestion (match on source + sender + date)
 // - Company → shared across postings, scouts, and future resume/visa notes
+// - IngestedMessage.messageKey → mail import idempotency (Gmail id or paste hash)
+// - Posting.url, plus company nameKey + position → posting dedupe across mails
 
 generator client {
   provider = "prisma-client-js"
@@ -89,4 +89,18 @@ model Scout {
   @@index([receivedAt])
   @@index([replied])
   @@index([source])
+}
+
+// One row per processed mail. Re-import skips the messageKey.
+// Posting URL and company+position are checked separately so the same
+// job arriving from a second mail is not inserted twice.
+model IngestedMessage {
+  id         String   @id @default(cuid())
+  messageKey String   @unique
+  source     String
+  subject    String   @default("")
+  receivedAt DateTime
+  createdAt  DateTime @default(now())
+
+  @@index([receivedAt])
 }

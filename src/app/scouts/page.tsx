@@ -34,9 +34,14 @@ async function ScoutIndex({
         title="스카우트와 에이전트"
         description="받은 메시지와 회신 여부를 남깁니다. 3일이 넘도록 회신이 없으면 표시됩니다."
         action={
-          <Link href="/scouts/new" className={buttonClass("primary")}>
-            기록 추가
-          </Link>
+          <div className="flex gap-2">
+            <Link href="/import" className={buttonClass("ghost")}>
+              메일에서
+            </Link>
+            <Link href="/scouts/new" className={buttonClass("primary")}>
+              기록 추가
+            </Link>
+          </div>
         }
       />
       <form action="/scouts" className="mb-5 flex flex-wrap items-end gap-2 rounded-xl border border-line bg-surface p-3">
